@@ -193,8 +193,10 @@ function createRespondentGrid(q, referenceDate, onChange, opts = {}) {
       if (row < rowMin) rowMin = row;
       if (row + 1 > rowMax) rowMax = row + 1;
     }
-    rowMin = Math.max(0, rowMin - 1);
-    rowMax = Math.min(rowsPerDay, rowMax + 1);
+    // No padding rows: a blank row past the last cell (e.g. 17:00 after a
+    // 16:30–17:00 cell) reads as an offered-but-unselectable slot.
+    rowMin = Math.max(0, rowMin);
+    rowMax = Math.min(rowsPerDay, rowMax);
 
     layout = { rowMin, rowMax, rowsPerDay, dates, cellAt };
 

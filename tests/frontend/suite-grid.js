@@ -57,9 +57,8 @@ function rdrag(r0, c0, r1, c1) {
   rGrid.fire("pointermove", { clientX: 0, clientY: 0 });
   window.fire("pointerup", {});
 }
-// local zone Perth: dates Dec 7 & Dec 9; rows window 8:30..11:30 (pad).
-// row indices are global: Dec7=day0, Dec9=day1 (dates list only has 2 entries!)
-// find actual rows from allowed cells:
+// local zone Perth: dates Dec 7 & Dec 9; rows window 09:00..11:30 exactly
+// (no padding rows). Find actual rows from allowed cells:
 const allowed = rCells.filter((c) => c.classList.contains("allowed"));
 assert("5 allowed", allowed.length === 5, allowed.length);
 const monCells = allowed.filter((c) => c.getAttribute("data-slot") === null || true)
@@ -160,7 +159,12 @@ assert("hand-typed still null", createRespondentGrid({ slots: ["Mon 25th Nov 10-
   }
   const sigs = Object.values(rowsPerCol).map((r) => r.sort().join(","));
   assert("rows aligned across columns", new Set(sigs).size === 1, JSON.stringify(rowsPerCol));
-  assert("compact grid", rg2.element.allCells().length <= 5 * 5, rg2.element.allCells().length);
+  // exactly 3 offered rows x 3 days — no blank padding rows above/below
+  assert("no padding rows", rg2.element.allCells().length === 9, rg2.element.allCells().length);
+  const rowsRendered = new Set(rg2.element.allCells().map((c) => c.getAttribute("data-row")));
+  const rowsAllowed = new Set(cells2.map((c) => c.getAttribute("data-row")));
+  assert("every rendered row is offered", rowsRendered.size === rowsAllowed.size,
+    `${rowsRendered.size} vs ${rowsAllowed.size}`);
 })();
 
 print("rect/cell tests OK");

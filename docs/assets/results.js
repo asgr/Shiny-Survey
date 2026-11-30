@@ -270,8 +270,8 @@ function meetingSummary(q, responses, survey) {
       if (row < rowMin) rowMin = row;
       if (row + 1 > rowMax) rowMax = row + 1;
     }
-    rowMin = Math.max(0, rowMin - 1);
-    rowMax = Math.min(48, rowMax + 1);
+    rowMin = Math.max(0, rowMin); // no padding rows (see respond-grid.js)
+    rowMax = Math.min(48, rowMax);
 
     const g = el("div", { class: "tg-grid rg-grid" });
     g.style.gridTemplateColumns = `56px repeat(${dates.length}, 1fr)`;
